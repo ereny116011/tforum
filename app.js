@@ -3,7 +3,7 @@
    Aynı kullanıcı adı/parola turboluweb ile ortaktır. */
 (function () {
   'use strict';
-  var API = 'https://shrill-salad-a498.ereny116011.workers.dev';
+  var API = 'https://turbolu-api.vercel.app';
   var icerik = document.getElementById('icerik');
 
   /* ---------- yardımcılar ---------- */

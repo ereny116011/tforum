@@ -5,7 +5,7 @@ Turbolu Studios topluluk forumu. Ayrı statik site olarak yayınlanır:
 
 - Derleme adımı yoktur; HTML/CSS/vanilla JS doğrudan sunulur.
 - Hesaplar ve forum verisi turboluweb Cloudflare Worker API'sindedir
-  (`https://shrill-salad-a498.ereny116011.workers.dev`, `/api/forum/*`).
+  (`https://turbolu-api.vercel.app`, `/api/forum/*`).
   Giriş Turbolu hesabıyla yapılır.
 - Yerel önizleme: depo kökünde `python -m http.server 8080`
   (Worker CORS listesinde localhost:8080 ve localhost:8765 vardır).
