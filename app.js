@@ -166,8 +166,8 @@
       (t.locked ? '<span class="rozet rozet-kilit">Kilitli</span>' : '') + '</h3>' +
       '<p>' + (kategoriGoster && kat ? '<span class="rozet rozet-kat">' + esc(kat.name) + '</span> ' : '') +
       esc(t.author.username) + ' · ' + zaman(t.createdAt) + '</p></div>' +
-      '<div class="satir-sayi"><b>' + t.replyCount + '</b><span>Cevap</span></div>' +
-      '<div class="satir-sayi"><b>' + t.views + '</b><span>Görüntülenme</span></div>' +
+      '<div class="satir-sayi"><b>' + (Number(t.replyCount) || 0) + '</b><span>Cevap</span></div>' +
+      '<div class="satir-sayi"><b>' + (Number(t.views) || 0) + '</b><span>Görüntülenme</span></div>' +
       '<div class="satir-son"><span>Son mesaj</span><a href="#/konu/' + esc(t.id) + '">' +
       esc(t.lastReplyBy) + '</a><span>' + zaman(t.lastReplyAt) + '</span></div></div>';
   }
@@ -187,7 +187,7 @@
         '<form class="buyuk-ara" id="buyukAraForm" role="search">' +
         '<input type="search" id="buyukAraInput" placeholder="Konu, soru veya kelime ara..." aria-label="Forumda ara" autocomplete="off">' +
         '<button type="submit">Ara</button></form>' +
-        '<div class="hero-alt"><span>' + veri.stats.topicCount + ' konu</span><span>' +
+        '<div class="hero-alt"><span>' + (Number(veri.stats.topicCount) || 0) + ' konu</span><span>' +
         veri.stats.messageCount + ' mesaj</span>' +
         '<a href="#/yeni">Yeni konu aç</a></div></section>' +
         '<div class="bolum-baslik"><h2>Son Konular</h2><a href="#/son">Tümü</a></div>' +
@@ -227,14 +227,14 @@
             [['hot', 'Aktif'], ['new', 'Yeni'], ['replies', 'En Çok Cevap']].map(function (s) {
               return '<button class="sekme' + (siralama === s[0] ? ' aktif' : '') + '" data-sirala="' + s[0] + '" type="button">' + s[1] + '</button>';
             }).join('') +
-          '</div><span style="color:var(--soluk);font-size:13px">' + veri.total + ' konu</span></div>' +
+          '</div><span style="color:var(--soluk);font-size:13px">' + (Number(veri.total) || 0) + ' konu</span></div>' +
           (veri.topics.length
             ? '<div class="liste">' + veri.topics.map(function (t) { return konuSatiri(t, !secenek.category); }).join('') + '</div>'
             : '<div class="liste"><div class="bos">Burada henüz konu yok.</div></div>') +
           (veri.pages > 1
             ? '<div class="sayfalama">' +
               '<button class="btn btn-ghost btn-kucuk" id="oncekiSayfa" ' + (sayfa <= 1 ? 'disabled' : '') + '>← Önceki</button>' +
-              '<span style="align-self:center;color:var(--soluk)">Sayfa ' + sayfa + ' / ' + veri.pages + '</span>' +
+              '<span style="align-self:center;color:var(--soluk)">Sayfa ' + sayfa + ' / ' + (Number(veri.pages) || 0) + '</span>' +
               '<button class="btn btn-ghost btn-kucuk" id="sonrakiSayfa" ' + (sayfa >= veri.pages ? 'disabled' : '') + '>Sonraki →</button></div>'
             : '');
         icerik.innerHTML = html;
@@ -280,13 +280,13 @@
             '<div class="mesaj-sol">' + avatarHtml(p.author, true) +
             '<span class="ad">' + esc(p.author.username) + '</span>' +
             (p.author.isAdmin ? '<span class="rozet rozet-admin" style="margin:0">Yönetici</span>' : '') +
-            '<span class="puan">' + (p.author.points || 0) + ' puan</span></div>' +
+            '<span class="puan">' + (Number(p.author.points) || 0) + ' puan</span></div>' +
             '<div class="mesaj-sag">' +
             '<div class="mesaj-ust"><span title="' + esc(tamZaman(p.createdAt)) + '">' + zaman(p.createdAt) +
             (p.editedAt ? ' · düzenlendi' : '') + '</span><span>#' + (i + 1) + '</span></div>' +
             '<div class="mesaj-govde">' + bicimle(p.body) + '</div>' +
             '<div class="mesaj-alt">' +
-              '<button class="aksiyon' + (p.likedByMe ? ' begenildi' : '') + '" data-begen="' + esc(p.id) + '">Beğen · ' + p.likeCount + '</button>' +
+              '<button class="aksiyon' + (p.likedByMe ? ' begenildi' : '') + '" data-begen="' + esc(p.id) + '">Beğen · ' + (Number(p.likeCount) || 0) + '</button>' +
               (ben && !t.locked ? '<button class="aksiyon" data-alinti="' + esc(p.id) + '">Alıntıla</button>' : '') +
               (benim || (ben && ben.isAdmin)
                 ? '<button class="aksiyon" data-duzenle="' + esc(p.id) + '">Düzenle</button>' +
